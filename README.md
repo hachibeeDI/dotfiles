@@ -47,16 +47,16 @@ $ ./dotfiles/makeenv.sh
 
 ### chezmoi
 
-Part of this repository is managed by [chezmoi](https://www.chezmoi.io/), with this repository as the source directory.
+Part of this repository is managed by [chezmoi](https://www.chezmoi.io/), cloned separately as its source directory (`~/.local/share/chezmoi`).
 Files linked by `makeenv.sh` are excluded via `.chezmoiignore`.
 
  - `dot_*` (`dot_config/`, `dot_gitconfig`, `dot_playwright/`) are applied to `$HOME`
  - `shared_claude/` is distributed to `~/.claude` and `~/.claude-work` by `run_onchange_distribute-shared-claude.sh.tmpl`. It re-runs whenever a file under `shared_claude/` changes
 
 ```sh
-$ chezmoi init --source "$(pwd)"
+$ chezmoi init git@github.com:hachibeeDI/dotfiles.git
 
-$ chezmoi apply
+$ chezmoi update  # git pull + apply
 ```
 
 ### Setup VSCode
